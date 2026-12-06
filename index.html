@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض أعمالي ومشاريعي | مطور ويب وتطبيقات</title>
+    
+    <!-- تحميل خط Cairo و IBM Plex Sans Arabic من Google Fonts لتجربة قراءة عربية عصرية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- تخصيص إعدادات Tailwind لدعم الخطوط والألوان -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+                        display: ['"Cairo"', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#060913',
+                            900: '#0a0f1c',
+                            800: '#111827',
+                            700: '#1e293b',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -40px) scale(1.08)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- تنسيقات مخصصة للتأثيرات الزجاجية وتأثير الإضاءة التفاعلي -->
+    <style>
+        body {
+            background-color: #0a0f1c;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* خلفية شبكية خفيفة تضفي طابعاً تقنياً */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* بطاقة زجاجية مع تأثير تتبع الماوس */
+        .glass-card {
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: radial-gradient(
+                600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(56, 189, 248, 0.35),
+                transparent 40%
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(56, 189, 248, 0.25);
+            box-shadow: 0 20px 40px -15px rgba(2, 132, 199, 0.2);
+        }
+
+        /* تأثير ظهور العناصر عند التمرير */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060913;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="bg-grid-pattern min-h-screen flex flex-col justify-between selection:bg-sky-500/30 selection:text-sky-200">
+
+    <!-- هالات إضاءة محيطية متحركة في الخلفية -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="absolute -top-32 right-1/4 w-96 h-96 bg-sky-500/15 rounded-full blur-3xl animate-blob"></div>
+        <div class="absolute top-1/3 -left-24 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl animate-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute -bottom-32 right-1/3 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl animate-blob" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- شريط التنقل العلوي -->
+    <header class="sticky top-0 z-40 border-b border-white/5 bg-dark-900/75 backdrop-blur-xl">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- الشعار -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-code text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white block leading-none">معرض أعمالي</span>
+                    <span class="text-xs text-slate-400">ابتكار وتطوير رقمي</span>
+                </div>
+            </a>
+
+            <!-- روابط سريعة -->
+            <nav class="flex items-center gap-2 sm:gap-4">
+                <a href="#projects" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">
+                    المشاريع
+                </a>
+                <a href="#projects" class="px-4 py-2 rounded-xl text-sm font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20 hover:bg-sky-500 hover:text-white transition-all shadow-sm">
+                    استكشف الأعمال
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <main class="flex-grow">
+        <!-- قسم الترحيب (Hero Section) -->
+        <section class="relative pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
+            <!-- شارة الحالة -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-sky-300 text-xs sm:text-sm font-medium mb-6 reveal active">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <span>مشاريع تقنية متكاملة في عالم الويب وتطبيقات الجوال</span>
+            </div>
+
+            <!-- العنوان الرئيسي -->
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-tight mb-6 reveal active" style="transition-delay: 100ms;">
+                أهلاً بك في <span class="text-transparent bg-clip-text bg-gradient-to-l from-sky-400 via-indigo-400 to-emerald-400">معرض أعمالي ومشاريعي</span>
+            </h1>
+
+            <!-- الوصف التعريفي -->
+            <p class="max-w-2xl mx-auto text-slate-400 text-base sm:text-lg leading-relaxed mb-10 reveal active" style="transition-delay: 200ms;">
+                نستعرض هنا مجموعة مختارة من أبرز المشاريع البرمجية التي تم تطويرها بعناية فائقة، بدءاً من تطبيقات الويب التفاعلية، مروراً بتطبيقات الهواتف الذكية، وصولاً إلى المنصات والحلول البرمجية المتكاملة.
+            </p>
+
+            <!-- إحصائيات سريعة / تقنيات -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-xl mx-auto mb-12 reveal active" style="transition-delay: 250ms;">
+                <div class="p-3 sm:p-4 rounded-2xl bg-white/[0.03] border border-white/5">
+                    <div class="font-display font-bold text-xl sm:text-2xl text-white">03</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-0.5">مشاريع منجزة</div>
+                </div>
+                <div class="p-3 sm:p-4 rounded-2xl bg-white/[0.03] border border-white/5">
+                    <div class="font-display font-bold text-xl sm:text-2xl text-sky-400">ويب وجوال</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-0.5">منصات متعددة</div>
+                </div>
+                <div class="p-3 sm:p-4 rounded-2xl bg-white/[0.03] border border-white/5">
+                    <div class="font-display font-bold text-xl sm:text-2xl text-emerald-400">100%</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-0.5">جودة وتجربة مستخدم</div>
+                </div>
+            </div>
+
+            <!-- أزرار التصفية التفاعلية (Filter Pills) -->
+            <div id="projects" class="scroll-mt-24 flex flex-wrap items-center justify-center gap-2 sm:gap-3 reveal active" style="transition-delay: 300ms;">
+                <button type="button" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-sky-500 text-white shadow-lg shadow-sky-500/25">
+                    جميع المشاريع (3)
+                </button>
+                <button type="button" data-filter="web" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-medium transition-all bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-globe ml-1.5 text-sky-400"></i>تطبيقات ويب
+                </button>
+                <button type="button" data-filter="mobile" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-medium transition-all bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white">
+                    <i class="fa-brands fa-google-play ml-1.5 text-emerald-400"></i>تطبيقات جوال
+                </button>
+                <button type="button" data-filter="software" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-medium transition-all bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-layer-group ml-1.5 text-indigo-400"></i>حلول برمجية
+                </button>
+            </div>
+        </section>
+
+        <!-- شبكة عرض المشاريع (Projects Grid) -->
+        <section class="px-4 sm:px-6 lg:px-8 pb-24 max-w-6xl mx-auto">
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+
+                <!-- ========================================== -->
+                <!-- المشروع الأول: Turbine Life                -->
+                <!-- ========================================== -->
+                <article data-category="web" class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between reveal active">
+                    <div>
+                        <!-- معاينة بصرية مخصصة للمشروع (Mockup UI) -->
+                        <div class="relative h-52 bg-gradient-to-br from-sky-900/60 via-slate-900 to-cyan-950 p-5 overflow-hidden border-b border-white/10 group">
+                            <!-- عناصر زخرفية تحاكي واجهة التطبيق -->
+                            <div class="absolute -right-8 -top-8 w-36 h-36 bg-sky-500/20 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500"></div>
+                            
+                            <!-- نافذة متصفح مصغرة -->
+                            <div class="relative z-10 w-full h-full rounded-2xl bg-dark-950/90 border border-white/10 p-3.5 shadow-2xl flex flex-col justify-between group-hover:translate-y-[-4px] transition-transform duration-300">
+                                <!-- شريط المتصفح العلوي -->
+                                <div class="flex items-center justify-between border-b border-white/5 pb-2">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-sky-300/80 bg-sky-500/10 px-2 py-0.5 rounded-md">turbine-life.vercel.app</span>
+                                </div>
+                                
+                                <!-- محتوى المعاينة -->
+                                <div class="my-auto flex items-center gap-3.5 py-2">
+                                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-500 to-cyan-400 flex items-center justify-center text-dark-950 shadow-lg shadow-sky-500/30 shrink-0">
+                                        <i class="fa-solid fa-fan text-2xl animate-spin" style="animation-duration: 8s;"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-display font-bold text-white text-base">Turbine Life</div>
+                                        <div class="text-xs text-slate-400">منصة ويب تفاعلية حديثة</div>
+                                    </div>
+                                </div>
+
+                                <!-- أشرطة رسومية مصغرة -->
+                                <div class="grid grid-cols-3 gap-2">
+                                    <div class="h-1.5 rounded-full bg-sky-500/40"></div>
+                                    <div class="h-1.5 rounded-full bg-cyan-400/30"></div>
+                                    <div class="h-1.5 rounded-full bg-white/10"></div>
+                                </div>
+                            </div>
+
+                            <!-- شارة التصنيف -->
+                            <span class="absolute top-3 left-3 z-20 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 backdrop-blur-md">
+                                تطبيق ويب
+                            </span>
+                        </div>
+
+                        <!-- تفاصيل المشروع -->
+                        <div class="p-6">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-medium text-sky-400">المشروع الأول</span>
+                                <span class="text-xs text-slate-500 font-mono">Vercel Cloud</span>
+                            </div>
+                            <h2 class="font-display font-bold text-xl text-white mb-3">
+                                منصة Turbine Life
+                            </h2>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                                تطبيق ويب متطور يتميز بواجهة مستخدم عصرية وسرعة أداء فائقة، مصمم لتقديم تجربة تفاعلية سلسة ومتجاوبة مع مختلف أحجام الشاشات والأجهزة.
+                            </p>
+
+                            <!-- وسوم التقنيات -->
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 text-slate-300 border border-white/5">تطبيق ويب</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 text-slate-300 border border-white/5">واجهة تفاعلية</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 text-slate-300 border border-white/5">أداء عالٍ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- أزرار التفاعل أسفل البطاقة -->
+                    <div class="px-6 pb-6 pt-0 flex items-center gap-2.5">
+                        <a href="https://turbine-life.vercel.app/" target="_blank" rel="noopener noreferrer" 
+                           class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm bg-gradient-to-l from-sky-500 to-cyan-600 text-white hover:from-sky-400 hover:to-cyan-500 shadow-lg shadow-sky-500/20 transition-all active:scale-[0.98]">
+                            <span>زيارة المشروع</span>
+                            <i class="fa-solid fa-arrow-up-left-from-square text-xs"></i>
+                        </a>
+                        <button type="button" onclick="copyProjectLink('https://turbine-life.vercel.app/')" title="نسخ رابط المشروع" aria-label="نسخ رابط مشروع Turbine Life"
+                                class="p-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors active:scale-95">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- ========================================== -->
+                <!-- المشروع الثاني: تطبيق ملاك (Melaq)         -->
+                <!-- ========================================== -->
+                <article data-category="mobile" class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between reveal active" style="transition-delay: 100ms;">
+                    <div>
+                        <!-- معاينة بصرية مخصصة للتطبيق -->
+                        <div class="relative h-52 bg-gradient-to-br from-emerald-900/60 via-slate-900 to-teal-950 p-5 overflow-hidden border-b border-white/10 group">
+                            <div class="absolute -left-8 -bottom-8 w-36 h-36 bg-emerald-500/20 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500"></div>
+                            
+                            <!-- إطار هاتف مصغر -->
+                            <div class="relative z-10 w-44 mx-auto h-full rounded-2xl bg-dark-950/90 border-2 border-white/15 p-3 shadow-2xl flex flex-col justify-between group-hover:translate-y-[-4px] transition-transform duration-300">
+                                <!-- سماعة الهاتف -->
+                                <div class="w-12 h-1 rounded-full bg-white/15 mx-auto"></div>
+                                
+                                <!-- أيقونة التطبيق -->
+                                <div class="my-auto text-center">
+                                    <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-dark-950 shadow-lg shadow-emerald-500/30 mb-2">
+                                        <i class="fa-solid fa-mobile-screen-button text-xl"></i>
+                                    </div>
+                                    <div class="font-display font-bold text-white text-sm">تطبيق ملاك</div>
+                                    <div class="text-[10px] text-emerald-400 font-medium">Melaq App</div>
+                                </div>
+
+                                <!-- شارة Google Play -->
+                                <div class="flex items-center justify-center gap-1.5 py-1 px-2 rounded-lg bg-emerald-500/15 border border-emerald-500/20 text-[10px] text-emerald-300">
+                                    <i class="fa-brands fa-google-play"></i>
+                                    <span>متوفر على Google Play</span>
+                                </div>
+                            </div>
+
+                            <!-- شارة التصنيف -->
+                            <span class="absolute top-3 left-3 z-20 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 backdrop-blur-md">
+                                تطبيق جوال
+                            </span>
+                        </div>
+
+                        <!-- تفاصيل المشروع -->
+                        <div class="p-6">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-medium text-emerald-400">المشروع الثاني</span>
+                                <span class="text-xs text-slate-500 font-mono">Android / Play Store</span>
+                            </div>
+                            <h2 class="font-display font-bold text-xl text-white mb-3">
+                                تطبيق ملاك (Melaq)
+                            </h2>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                                تطبيق متكامل للهواتف الذكية منشور على متجر Google Play، صُمم لتوفير تجربة استخدام سهلة وسريعة تلبي احتياجات المستخدمين بكفاءة وموثوقية عالية.
+                            </p>
+
+                            <!-- وسوم التقنيات -->
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 text-slate-300 border border-white/5">أندرويد</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 text-slate-300 border border-white/5">Google Play</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 text-slate-300 border border-white/5">تجربة مستخدم</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- أزرار التفاعل أسفل البطاقة -->
+                    <div class="px-6 pb-6 pt-0 flex items-center gap-2.5">
+                        <a href="https://play.google.com/store/apps/details?id=sa.melaq.user&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" 
+                           class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm bg-gradient-to-l from-emerald-500 to-teal-600 text-white hover:from-emerald-400 hover:to-teal-500 shadow-lg shadow-emerald-500/20 transition-all active:scale-[0.98]">
+                            <i class="fa-brands fa-google-play"></i>
+                            <span>عرض التطبيق</span>
+                        </a>
+                        <button type="button" onclick="copyProjectLink('https://play.google.com/store/apps/details?id=sa.melaq.user&pcampaignid=web_share')" title="نسخ رابط التطبيق" aria-label="نسخ رابط تطبيق ملاك"
+                                class="p-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors active:scale-95">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- ========================================== -->
+                <!-- المشروع الثالث: ميتاسوفت (MetaSoft)         -->
+                <!-- ========================================== -->
+                <article data-category="software" class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between reveal active" style="transition-delay: 200ms;">
+                    <div>
+                        <!-- معاينة بصرية مخصصة للمنصة -->
+                        <div class="relative h-52 bg-gradient-to-br from-indigo-900/60 via-slate-900 to-purple-950 p-5 overflow-hidden border-b border-white/10 group">
+                            <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-indigo-500/25 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500"></div>
+                            
+                            <!-- بطاقة واجهة منصة رقمية -->
+                            <div class="relative z-10 w-full h-full rounded-2xl bg-dark-950/90 border border-white/10 p-3.5 shadow-2xl flex flex-col justify-between group-hover:translate-y-[-4px] transition-transform duration-300">
+                                <!-- شريط علوي -->
+                                <div class="flex items-center justify-between border-b border-white/5 pb-2">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-indigo-300/80 bg-indigo-500/10 px-2 py-0.5 rounded-md">metasoft-ar.com</span>
+                                </div>
+
+                                <!-- محتوى المنصة -->
+                                <div class="my-auto flex items-center gap-3.5 py-2">
+                                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30 shrink-0">
+                                        <i class="fa-solid fa-cubes text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-display font-bold text-white text-base">ميتاسوفت | MetaSoft</div>
+                                        <div class="text-xs text-slate-400">حلول برمجية وتقنية متكاملة</div>
+                                    </div>
+                                </div>
+
+                                <!-- أيقونات خدمات مصغرة -->
+                                <div class="flex items-center justify-between text-[10px] text-slate-400 bg-white/[0.03] px-2.5 py-1.5 rounded-lg">
+                                    <span><i class="fa-solid fa-server text-indigo-400 ml-1"></i>أنظمة</span>
+                                    <span><i class="fa-solid fa-code text-purple-400 ml-1"></i>تطوير</span>
+                                    <span><i class="fa-solid fa-shield-halved text-sky-400 ml-1"></i>استشارات</span>
+                                </div>
+                            </div>
+
+                            <!-- شارة التصنيف -->
+                            <span class="absolute top-3 left-3 z-20 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 backdrop-blur-md">
+                                حلول برمجية
+                            </span>
+                        </div>
+
+                        <!-- تفاصيل المشروع -->
+                        <div class="p-6">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-medium text-indigo-400">المشروع الثالث</span>
+                                <span class="text-xs text-slate-500 font-mono">Enterprise Web</span>
+                            </div>
+                            <h2 class="font-display font-bold text-xl text-white mb-3">
+                                منصة ميتاسوفت (MetaSoft)
+                            </h2>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                                موقع ومنصة احترافية متخصصة في تقديم الحلول البرمجية والخدمات الرقمية، تجمع بين التصميم الأنيق والهيكلة الواضحة لعرض الخدمات التقنية.
+                            </p>
+
+                            <!-- وسوم التقنيات -->
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 text-slate-300 border border-white/5">حلول برمجية</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 text-slate-300 border border-white/5">منصة أعمال</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 text-slate-300 border border-white/5">تصميم عربي</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- أزرار التفاعل أسفل البطاقة -->
+                    <div class="px-6 pb-6 pt-0 flex items-center gap-2.5">
+                        <a href="https://www.metasoft-ar.com/" target="_blank" rel="noopener noreferrer" 
+                           class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm bg-gradient-to-l from-indigo-500 to-purple-600 text-white hover:from-indigo-400 hover:to-purple-500 shadow-lg shadow-indigo-500/20 transition-all active:scale-[0.98]">
+                            <span>زيارة الموقع</span>
+                            <i class="fa-solid fa-arrow-up-left-from-square text-xs"></i>
+                        </a>
+                        <button type="button" onclick="copyProjectLink('https://www.metasoft-ar.com/')" title="نسخ رابط الموقع" aria-label="نسخ رابط موقع ميتاسوفت"
+                                class="p-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors active:scale-95">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- تذييل الصفحة (Footer) -->
+    <footer class="border-t border-white/5 bg-dark-950/80 backdrop-blur-lg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-right">
+                <p class="text-sm text-slate-400">
+                    جميع الحقوق محفوظة &copy; <span id="current-year"></span> — معرض أعمالي ومشاريعي البرمجية
+                </p>
+            </div>
+            
+            <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" 
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-all">
+                <span>العودة للأعلى</span>
+                <i class="fa-solid fa-arrow-up"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- إشعار منبثق (Toast Notification) عند نسخ الرابط -->
+    <div id="toast" role="status" aria-live="polite" 
+         class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-800/95 text-white text-sm font-medium border border-sky-400/30 shadow-2xl backdrop-blur-md opacity-0 pointer-events-none translate-y-4 transition-all duration-300">
+        <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+            <i class="fa-solid fa-check text-xs"></i>
+        </span>
+        <span>تم نسخ رابط المشروع بنجاح!</span>
+    </div>
+
+    <!-- كود JavaScript للتفاعلية -->
+    <script>
+        // تحديث السنة تلقائياً في التذييل
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // تأثير تتبع مؤشر الماوس لإضاءة حدود البطاقات الزجاجية
+        const cards = document.querySelectorAll('.glass-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // تصفية المشاريع حسب التصنيف
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // تحديث حالة الأزرار النشطة
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-sky-500', 'text-white', 'shadow-lg', 'shadow-sky-500/25', 'font-semibold');
+                    b.classList.add('bg-white/5', 'text-slate-300', 'border', 'border-white/10', 'font-medium');
+                });
+                btn.classList.add('active', 'bg-sky-500', 'text-white', 'shadow-lg', 'shadow-sky-500/25', 'font-semibold');
+                btn.classList.remove('bg-white/5', 'text-slate-300', 'border', 'border-white/10', 'font-medium');
+
+                const selectedFilter = btn.getAttribute('data-filter');
+
+                // إظهار وإخفاء البطاقات بسلاسة
+                projectCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (selectedFilter === 'all' || cardCategory === selectedFilter) {
+                        card.style.display = 'flex';
+                        requestAnimationFrame(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0) scale(1)';
+                        });
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(12px) scale(0.97)';
+                        setTimeout(() => {
+                            if (btn.getAttribute('data-filter') !== 'all' && card.getAttribute('data-category') !== btn.getAttribute('data-filter')) {
+                                card.style.display = 'none';
+                            }
+                        }, 250);
+                    }
+                });
+            });
+        });
+
+        // دالة نسخ رابط المشروع وإظهار رسالة التأكيد
+        let toastTimeout;
+        function copyProjectLink(url) {
+            try {
+                // استخدام عنصر نصي مؤقت لضمان العمل في جميع المتصفحات وبيئات العرض
+                const tempInput = document.createElement('textarea');
+                tempInput.value = url;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                showToast();
+            } catch (err) {
+                console.error('تعذر نسخ الرابط:', err);
+            }
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
