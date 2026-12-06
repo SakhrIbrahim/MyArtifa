@@ -198,7 +198,7 @@
             <!-- إحصائيات سريعة / تقنيات -->
             <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-xl mx-auto mb-12 reveal active" style="transition-delay: 250ms;">
                 <div class="p-3 sm:p-4 rounded-2xl bg-white/[0.03] border border-white/5">
-                    <div class="font-display font-bold text-xl sm:text-2xl text-white">03</div>
+                    <div class="font-display font-bold text-xl sm:text-2xl text-white">04</div>
                     <div class="text-xs sm:text-sm text-slate-400 mt-0.5">مشاريع منجزة</div>
                 </div>
                 <div class="p-3 sm:p-4 rounded-2xl bg-white/[0.03] border border-white/5">
@@ -214,10 +214,10 @@
             <!-- أزرار التصفية التفاعلية (Filter Pills) -->
             <div id="projects" class="scroll-mt-24 flex flex-wrap items-center justify-center gap-2 sm:gap-3 reveal active" style="transition-delay: 300ms;">
                 <button type="button" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-sky-500 text-white shadow-lg shadow-sky-500/25">
-                    جميع المشاريع (3)
+                    جميع المشاريع (4)
                 </button>
                 <button type="button" data-filter="web" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-medium transition-all bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white">
-                    <i class="fa-solid fa-globe ml-1.5 text-sky-400"></i>تطبيقات ويب
+                    <i class="fa-solid fa-globe ml-1.5 text-sky-400"></i>تطبيقات ومواقع ويب
                 </button>
                 <button type="button" data-filter="mobile" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-medium transition-all bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white">
                     <i class="fa-brands fa-google-play ml-1.5 text-emerald-400"></i>تطبيقات جوال
@@ -228,9 +228,9 @@
             </div>
         </section>
 
-        <!-- شبكة عرض المشاريع (Projects Grid) -->
+        <!-- شبكة عرض المشاريع (Projects Grid - 2x2 على الشاشات الكبيرة) -->
         <section class="px-4 sm:px-6 lg:px-8 pb-24 max-w-6xl mx-auto">
-            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
 
                 <!-- ========================================== -->
                 <!-- المشروع الأول: Turbine Life                -->
@@ -316,7 +316,7 @@
                 </article>
 
                 <!-- ========================================== -->
-                <!-- المشروع الثاني: تطبيق ملاك (Melaq)         -->
+                <!-- المشروع الثاني: تطبيق معلاق (Melaq)        -->
                 <!-- ========================================== -->
                 <article data-category="mobile" class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between reveal active" style="transition-delay: 100ms;">
                     <div>
@@ -334,7 +334,7 @@
                                     <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-dark-950 shadow-lg shadow-emerald-500/30 mb-2">
                                         <i class="fa-solid fa-mobile-screen-button text-xl"></i>
                                     </div>
-                                    <div class="font-display font-bold text-white text-sm">تطبيق ملاك</div>
+                                    <div class="font-display font-bold text-white text-sm">تطبيق معلاق</div>
                                     <div class="text-[10px] text-emerald-400 font-medium">Melaq App</div>
                                 </div>
 
@@ -358,10 +358,10 @@
                                 <span class="text-xs text-slate-500 font-mono">Android / Play Store</span>
                             </div>
                             <h2 class="font-display font-bold text-xl text-white mb-3">
-                                تطبيق ملاك (Melaq)
+                                تطبيق معلاق (Melaq)
                             </h2>
                             <p class="text-slate-400 text-sm leading-relaxed mb-5">
-                                تطبيق متكامل للهواتف الذكية منشور على متجر Google Play، صُمم لتوفير تجربة استخدام سهلة وسريعة تلبي احتياجات المستخدمين بكفاءة وموثوقية عالية.
+                                تطبيق خدمات متكامل للأندرويد متوفر على متجر Google Play بتصميم عصري وأداء سريع، صُمم لتوفير تجربة استخدام سهلة وموثوقة تلبي احتياجات المستخدمين.
                             </p>
 
                             <!-- وسوم التقنيات -->
@@ -380,7 +380,88 @@
                             <i class="fa-brands fa-google-play"></i>
                             <span>عرض التطبيق</span>
                         </a>
-                        <button type="button" onclick="copyProjectLink('https://play.google.com/store/apps/details?id=sa.melaq.user&pcampaignid=web_share')" title="نسخ رابط التطبيق" aria-label="نسخ رابط تطبيق ملاك"
+                        <button type="button" onclick="copyProjectLink('https://play.google.com/store/apps/details?id=sa.melaq.user&pcampaignid=web_share')" title="نسخ رابط التطبيق" aria-label="نسخ رابط تطبيق معلاق"
+                                class="p-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors active:scale-95">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- ========================================================= -->
+                <!-- المشروع الثالث: شركة عثمان بن أحمد الدرويش للمحاماة      -->
+                <!-- ========================================================= -->
+                <article data-category="web" class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between reveal active" style="transition-delay: 150ms;">
+                    <div>
+                        <!-- معاينة بصرية مخصصة للبوابة القانونية -->
+                        <div class="relative h-52 bg-gradient-to-br from-amber-900/50 via-slate-900 to-stone-950 p-5 overflow-hidden border-b border-white/10 group">
+                            <div class="absolute -left-8 -top-8 w-36 h-36 bg-amber-500/20 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500"></div>
+                            
+                            <!-- نافذة بوابة إلكترونية رسمية -->
+                            <div class="relative z-10 w-full h-full rounded-2xl bg-dark-950/90 border border-amber-500/20 p-3.5 shadow-2xl flex flex-col justify-between group-hover:translate-y-[-4px] transition-transform duration-300">
+                                <!-- شريط المتصفح -->
+                                <div class="flex items-center justify-between border-b border-white/5 pb-2">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-stone-500/80"></span>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-amber-300/85 bg-amber-500/10 px-2 py-0.5 rounded-md">aldawishlaw.com.sa</span>
+                                </div>
+
+                                <!-- محتوى البوابة القانونية -->
+                                <div class="my-auto flex items-center gap-3.5 py-2">
+                                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-600 flex items-center justify-center text-dark-950 shadow-lg shadow-amber-500/25 shrink-0">
+                                        <i class="fa-solid fa-scale-balanced text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-display font-bold text-white text-sm sm:text-base leading-snug">شركة عثمان بن أحمد الدرويش</div>
+                                        <div class="text-xs text-amber-300/80">للمحاماة والاستشارات القانونية</div>
+                                    </div>
+                                </div>
+
+                                <!-- شريط الخدمات القانونية -->
+                                <div class="flex items-center justify-between text-[10px] text-slate-400 bg-white/[0.03] px-2.5 py-1.5 rounded-lg">
+                                    <span><i class="fa-solid fa-gavel text-amber-400 ml-1"></i>تقاضي</span>
+                                    <span><i class="fa-solid fa-file-contract text-amber-400 ml-1"></i>عقود</span>
+                                    <span><i class="fa-solid fa-briefcase text-amber-400 ml-1"></i>استشارات</span>
+                                </div>
+                            </div>
+
+                            <!-- شارة التصنيف -->
+                            <span class="absolute top-3 left-3 z-20 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30 backdrop-blur-md">
+                                خدمات قانونية
+                            </span>
+                        </div>
+
+                        <!-- تفاصيل المشروع -->
+                        <div class="p-6">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-medium text-amber-400">المشروع الثالث</span>
+                                <span class="text-xs text-slate-500 font-mono">Legal Portal</span>
+                            </div>
+                            <h2 class="font-display font-bold text-xl text-white mb-3">
+                                شركة عثمان بن أحمد الدرويش للمحاماة
+                            </h2>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                                منصة إلكترونية رسمية لاستعراض الخدمات القانونية والاستشارات للمكتب بتصميم احترافي رصين يعكس الهوية المؤسسية ويسهّل تواصل العملاء.
+                            </p>
+
+                            <!-- وسوم التقنيات -->
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 text-slate-300 border border-white/5">موقع مؤسسي</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 text-slate-300 border border-white/5">خدمات قانونية</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 text-slate-300 border border-white/5">هوية احترافية</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- أزرار التفاعل أسفل البطاقة -->
+                    <div class="px-6 pb-6 pt-0 flex items-center gap-2.5">
+                        <a href="https://aldawishlaw.com.sa/ar" target="_blank" rel="noopener noreferrer" 
+                           class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm bg-gradient-to-l from-amber-500 to-yellow-600 text-dark-950 hover:from-amber-400 hover:to-yellow-500 shadow-lg shadow-amber-500/20 transition-all active:scale-[0.98]">
+                            <span>زيارة الموقع</span>
+                            <i class="fa-solid fa-arrow-up-left-from-square text-xs"></i>
+                        </a>
+                        <button type="button" onclick="copyProjectLink('https://aldawishlaw.com.sa/ar')" title="نسخ رابط الموقع" aria-label="نسخ رابط موقع شركة عثمان بن أحمد الدرويش للمحاماة"
                                 class="p-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors active:scale-95">
                             <i class="fa-regular fa-copy"></i>
                         </button>
@@ -388,7 +469,7 @@
                 </article>
 
                 <!-- ========================================== -->
-                <!-- المشروع الثالث: ميتاسوفت (MetaSoft)         -->
+                <!-- المشروع الرابع: ميتاسوفت (MetaSoft)         -->
                 <!-- ========================================== -->
                 <article data-category="software" class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between reveal active" style="transition-delay: 200ms;">
                     <div>
@@ -435,14 +516,14 @@
                         <!-- تفاصيل المشروع -->
                         <div class="p-6">
                             <div class="flex items-center justify-between gap-2 mb-2">
-                                <span class="text-xs font-medium text-indigo-400">المشروع الثالث</span>
+                                <span class="text-xs font-medium text-indigo-400">المشروع الرابع</span>
                                 <span class="text-xs text-slate-500 font-mono">Enterprise Web</span>
                             </div>
                             <h2 class="font-display font-bold text-xl text-white mb-3">
                                 منصة ميتاسوفت (MetaSoft)
                             </h2>
                             <p class="text-slate-400 text-sm leading-relaxed mb-5">
-                                موقع ومنصة احترافية متخصصة في تقديم الحلول البرمجية والخدمات الرقمية، تجمع بين التصميم الأنيق والهيكلة الواضحة لعرض الخدمات التقنية.
+                                موقع ومنصة متكاملة لعرض الخدمات والحلول التقنية والبرمجية بأسلوب احترافي، تجمع بين التصميم الأنيق والهيكلة الواضحة.
                             </p>
 
                             <!-- وسوم التقنيات -->
